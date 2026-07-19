@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Happy Birthday Jiya! 🎉</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg1: #ffdde1;
+      --bg2: #ee9ca7;
+      --text: #4a2d3a;
+      --accent: #d63384;
+      --card-bg: rgba(255, 255, 255, 0.92);
+      --btn-bg: #d63384;
+      --btn-text: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background: linear-gradient(135deg, var(--bg1), var(--bg2));
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+
+    /* Background floating hearts */
+    .bg-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bg-heart {
+      position: absolute;
+      bottom: -40px;
+      font-size: 22px;
+      color: rgba(255, 255, 255, 0.95);
+      text-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+
+    .container {
+      width: min(900px, 92vw);
+      margin: 20px auto;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      padding: 20px 10px 40px;
+      cursor: default;
+    }
+
+    /* Profile: photo + name */
+    .profile-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 6px;
+    }
+
+    .photo-frame {
+      width: clamp(140px, 30vw, 220px);
+      height: clamp(140px, 30vw, 220px);
+      border-radius: 50%;
+      background: #fff;
+      padding: 8px;
+      box-shadow:
+        0 20px 40px rgba(0,0,0,0.15),
+        inset 0 0 0 3px rgba(255,255,255,0.9);
+      margin-bottom: 14px;
+      position: relative;
+      animation: softGlow 2.5s ease-in-out infinite;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .photo-frame:active {
+      transform: scale(0.97);
+    }
+
+    @keyframes softGlow {
+      0%, 100% {
+        box-shadow:
+          0 20px 40px rgba(0,0,0,0.15),
+          inset 0 0 0 3px rgba(255,255,255,0.9),
+          0 0 25px rgba(214, 51, 132, 0.35);
+      }
+      50% {
+        box-shadow:
+          0 26px 50px rgba(0,0,0,0.18),
+          inset 0 0 0 3px rgba(255,255,255,0.9),
+          0 0 45px rgba(214, 51, 132, 0.6);
+      }
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .name-title {
+      font-size: clamp(1.8rem, 5vw, 3.2rem);
+      font-weight: 800;
+      color: #2b1b22;
+      text-align: center;
+      margin: 6px 0 4px;
+      text-shadow: 0 4px 14px rgba(0,0,0,0.12);
+      cursor: pointer;
+      user-select: none;
+      display: inline-block;
+      position: relative;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .name-title:active {
+      transform: scale(0.96);
+    }
+
+    .name-title.dance {
+      animation: danceName 1s ease-in-out infinite;
+    }
+
+    @keyframes danceName {
+      0%, 100% {
+        transform: translateY(0) scale(1) rotate(0deg);
+        color: #2b1b22;
+      }
+      25% {
+        transform: translateY(-8px) scale(1.05) rotate(-3deg);
+        color: #d63384;
+      }
+      50% {
+        transform: translateY(0) scale(1.02) rotate(0deg);
+        color: #2b1b22;
+      }
+      75% {
+        transform: translateY(-6px) scale(1.04) rotate(3deg);
+        color: #d63384;
+      }
+    }
+
+    .happy-birthday {
+      font-size: clamp(1.6rem, 4.5vw, 2.8rem);
+      font-weight: 800;
+      color: #2b1b22;
+      text-align: center;
+      display: inline-block;
+      margin-top: 4px;
+      text-shadow: 0 4px 14px rgba(0,0,0,0.12);
+      animation: bounceTitle 1.4s ease-in-out infinite;
+    }
+
+    @keyframes bounceTitle {
+      0%, 100% {
+        transform: translateY(0) scale(1);
+      }
+      50% {
+        transform: translateY(-8px) scale(1.03);
+      }
+    }
+
+    .subtitle {
+      font-size: clamp(0.95rem, 2vw, 1.1rem);
+      opacity: 0.9;
+      max-width: 620px;
+      margin: 6px auto 10px;
+      text-align: center;
+    }
+
+    /* Controls bar */
+    .controls {
+      background: rgba(255,255,255,0.8);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin: 10px auto 14px;
+      max-width: 720px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 22px rgba(0,0,0,0.08);
+    }
+
+    .control-label {
+      font-size: 0.9rem;
+      margin-right: 6px;
+      opacity: 0.9;
+    }
+
+    .btn {
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      border: none;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(214, 51, 132, 0.35);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      user-select: none;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn.secondary {
+      background: #ffffff;
+      color: #d63384;
+      box-shadow: 0 10px 22px rgba(0,0,0,0.1);
+    }
+
+    .slider-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .slider {
+      width: 160px;
+      accent-color: var(--accent);
+    }
+
+    /* Level cards */
+    .level {
+      background: var(--card-bg);
+      border-radius: 22px;
+      padding: 24px 18px;
+      box-shadow:
+        0 20px 40px rgba(0,0,0,0.12),
+        inset 0 0 0 1px rgba(255,255,255,0.7);
+      backdrop-filter: blur(8px);
+      margin: 10px auto 10px;
+      max-width: 720px;
+      display: none;
+      text-align: center;
+      position: relative;
+      overflow: visible;
+    }
+
+    .level.active {
+      display: block;
+      animation: fadeInLevel 0.6s ease-out;
+    }
+
+    @keyframes fadeInLevel {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .level h2 {
+      font-size: clamp(1.4rem, 3.5vw, 2rem);
+      margin-bottom: 10px;
+      color: #2b1b22;
+    }
+
+    .level p {
+      font-size: clamp(1rem, 2.2vw, 1.15rem);
+      line-height: 1.6;
+      margin: 0 auto 14px;
+      max-width: 600px;
+      text-align: center;
+    }
+
+    .big-heart {
+      font-size: clamp(3rem, 8vw, 6rem);
+      margin: 10px 0 6px;
+      display: inline-block;
+      animation: pulseHeart 1.2s ease-in-out infinite;
+      color: var(--accent);
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.15s ease;
+    }
+
+    .big-heart:active {
+      transform: scale(0.92);
+    }
+
+    @keyframes pulseHeart {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.15);
+      }
+    }
+
+    /* Extra photo in levels */
+    .level-photo-frame {
+      width: clamp(120px, 26vw, 180px);
+      height: clamp(120px, 26vw, 180px);
+      border-radius: 18px;
+      background: #fff;
+      padding: 6px;
+      box-shadow:
+        0 16px 32px rgba(0,0,0,0.12),
+        inset 0 0 0 2px rgba(255,255,255,0.9);
+      margin: 12px auto 10px;
+      position: relative;
+      transition: transform 0.2s ease;
+      cursor: pointer;
+    }
+
+    .level-photo-frame:active {
+      transform: scale(0.96);
+    }
+
+    .level-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 14px;
+      display: block;
+    }
+
+    .input-area {
+      margin: 14px auto 8px;
+      max-width: 520px;
+    }
+
+    .input-area input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 2px solid rgba(0,0,0,0.08);
+      font-size: 1rem;
+      outline: none;
+      background: #fff;
+    }
+
+    .input-area input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(214, 51, 132, 0.15);
+    }
+
+    .hidden-name {
+      font-size: 1.1rem;
+      margin-top: 8px;
+      opacity: 0.9;
+    }
+
+    .final-message {
+      font-size: clamp(1.05rem, 2.4vw, 1.25rem);
+      line-height: 1.6;
+      text-align: left;
+      margin: 0 auto 10px;
+      max-width: 620px;
+    }
+
+    /* Gift box + heart in Level 2 */
+    .gift-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 10px auto 6px;
+      position: relative;
+      height: 220px;
+      width: 220px;
+    }
+
+    .gift-box {
+      position: relative;
+      width: 140px;
+      height: 110px;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.2s ease;
+    }
+
+    .gift-box:active {
+      transform: scale(0.97);
+    }
+
+    .box-base {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 140px;
+      height: 90px;
+      background: #d63384;
+      border-radius: 10px;
+      box-shadow: 0 10px 22px rgba(214, 51, 132, 0.35);
+    }
+
+    .box-lid {
+      position: absolute;
+      left: -10px;
+      bottom: 90px;
+      width: 160px;
+      height: 30px;
+      background: #f06595;
+      border-radius: 8px;
+      transition: transform 0.7s ease, bottom 0.7s ease;
+      box-shadow: 0 6px 16px rgba(214, 51, 132, 0.35);
+    }
+
+    .box-open .box-lid {
+      transform: rotate(-25deg);
+      bottom: 130px;
+    }
+
+    .heart-in-box {
+      position: absolute;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%) scale(0.4);
+      font-size: 60px;
+      color: #ff6b6b;
+      transition: transform 0.8s ease, bottom 0.8s ease, opacity 0.8s ease;
+      opacity: 0.2;
+      pointer-events: none;
+    }
+
+    .box-open .heart-in-box {
+      transform: translateX(-50%) scale(1.2);
+      bottom: 140px;
+      opacity: 1;
+      animation: popHeart 0.8s ease-out;
+    }
+
+    @keyframes popHeart {
+      0% {
+        transform: translateX(-50%) scale(0.6);
+      }
+      50% {
+        transform: translateX(-50%) scale(1.3);
+      }
+      100% {
+        transform: translateX(-50%) scale(1.2);
+      }
+    }
+
+    .gift-hint {
+      font-size: 0.9rem;
+      opacity: 0.85;
+      margin-top: 6px;
+    }
+
+    /* Level 3: heart gift */
+    .heart-gift-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 10px auto 6px;
+      position: relative;
+      height: 220px;
+      width: 220px;
+    }
+
+    .heart-gift {
+      font-size: 90px;
+      color: #d63384;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.25s ease, filter 0.25s ease;
+      filter: drop-shadow(0 10px 18px rgba(214,51,132,0.4));
+      animation: pulseHeartGift 1.4s ease-in-out infinite;
+    }
+
+    .heart-gift:active {
+      transform: scale(0.92);
+    }
+
+    @keyframes pulseHeartGift {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.08);
+      }
+    }
+
+    .heart-gift.open {
+      animation: none;
+      transform: scale(1.15) rotate(-6deg);
+      filter: drop-shadow(0 16px 28px rgba(214,51,132,0.6));
+    }
+
+    .heart-message {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%) scale(0.8);
+      background: #fff;
+      border-radius: 14px;
+      padding: 12px 14px;
+      width: 85%;
+      font-size: 0.95rem;
+      line-height: 1.4;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .heart-gift.open .heart-message {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+      pointer-events: auto;
+    }
+
+    /* Click hearts */
+    .click-heart {
+      position: fixed;
+      font-size: 22px;
+      pointer-events: none;
+      z-index: 9998;
+      animation: clickHeartAnim 1s ease-out forwards;
+      color: #fff;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    }
+
+    @keyframes clickHeartAnim {
+      0% {
+        transform: translateY(0) scale(0.6);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-80px) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    /* Confetti */
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 9999;
+      animation: confettiFall 1.6s ease-out forwards;
+    }
+
+    @keyframes confettiFall {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(60vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    footer {
+      font-size: 0.85rem;
+      opacity: 0.8;
+      margin-top: 12px;
+      z-index: 2;
+      position: relative;
+    }
+  </style>
+</head>
+<body>
+  <!-- Background floating hearts -->
+  <div class="bg-hearts" id="bgHearts"></div>
+
+  <div class="container">
+    <!-- PHOTO + NAME SECTION -->
+    <div class="profile-section">
+      <div class="photo-frame" id="photoFrame" title="Click me for hearts!">
+        <!-- EDIT: Main photo of Jiya -->
+        <img src="jiya1.jpg" alt="Jiya's photo" />
+      </div>
+
+      <div class="name-title" id="nameTitle">💕Jiya🥳</div>
+
+      <div class="happy-birthday"> Happy Birthday! 🎂🎉</div>
+
+      <p class="subtitle">
+        Tap anywhere to send hearts. Use the controls to make your name dance, change heart speed, and more.
+      </p>
+
+      <!-- CONTROLS -->
+      <div class="controls">
+        <button class="btn" id="danceNameBtn">Make “Jiya” Dance 💃</button>
+        <button class="btn secondary" id="heartStormBtn">Heart Storm: OFF ❤️‍🔥</button>
+
+        <div class="slider-wrap">
+          <span class="control-label">Heart speed:</span>
+          <input
+            type="range"
+            min="2"
+            max="12"
+            value="7"
+            class="slider"
+            id="heartSpeed"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- LEVEL 1 -->
+    <div class="level active" id="level1">
+      <div class="big-heart" id="bigHeart1">❤</div>
+      <h2>Level 1: The Beginning</h2>
+      <p>
+        Every great story starts with a single moment. Today, that moment is all about you.<br>
+        Ready to begin your birthday adventure?
+      </p>
+      <button class="btn" id="startBtn">Start the Celebration</button>
+    </div>
+
+    <!-- LEVEL 2 -->
+    <div class="level" id="level2">
+      <div class="big-heart" id="bigHeart2">💖</div>
+      <h2>Level 2: A Wish & A Gift</h2>
+      <p>
+        Before you see your final message, make a little wish for this year.<br>
+        Type one thing you’d love to happen in the next 365 days.
+      </p>
+
+      <div class="input-area">
+        <input type="text" id="wishInput" placeholder="e.g. travel somewhere new, ace my exams, be happier..." />
+      </div>
+      <p class="hidden-name" id="wishDisplay"></p>
+
+      <!-- Gift box with heart inside -->
+      <div class="gift-wrap">
+        <div class="gift-box" id="giftBox" title="Click to open your gift">
+          <div class="box-base"></div>
+          <div class="box-lid"></div>
+          <div class="heart-in-box">❤</div>
+        </div>
+        <div class="gift-hint">Click the gift box to open it</div>
+      </div>
+
+      <!-- Extra photo for Level 2 -->
+      <div class="level-photo-frame" id="level2Photo">
+        <!-- EDIT: Level 2 photo -->
+        <img src="jiya2.jpg" alt="A special memory" />
+      </div>
+
+      <button class="btn" id="nextBtn">Unlock My Birthday Message</button>
+    </div>
+
+    <!-- LEVEL 3 -->
+    <div class="level" id="level3">
+      <div class="big-heart" id="bigHeart3">💗</div>
+      <h2>Level 3: Your Special Message</h2>
+
+      <!-- Heart gift that opens to reveal a message -->
+      <div class="heart-gift-wrap">
+        <div class="heart-gift" id="heartGift" title="Click to open your heart gift">
+          ❤
+          <div class="heart-message">
+            This heart holds all the love, joy, and good vibes I wish for you this year. Keep shining, Jiya. ✨
+          </div>
+        </div>
+      </div>
+
+      <p class="final-message">
+        To the most amazing person,<br><br>
+        On your birthday, I want you to know how much you mean to me. You bring so much joy, warmth, and kindness into the world—and into my life. Every day with you feels like a small celebration, but today is all about you.<br><br>
+        Thank you for being you: strong, beautiful, funny, thoughtful, and absolutely one of a kind. I’m so grateful our paths crossed. Here’s to a year filled with love, adventure, and dreams coming true.<br><br>
+        Happy Birthday, Jiya. I hope your day is as wonderful as you are. ❤️
+      </p>
+
+      <!-- Extra photo for Level 3 -->
+      <div class="level-photo-frame" id="level3Photo">
+        <!-- EDIT: Level 3 photo -->
+        <img src="jiya3.jpg" alt="Another special memory" />
+      </div>
+
+      <button class="btn" id="celebrateBtn">Make It Rain Confetti! 🎊</button>
+      <button class="btn secondary" id="restartBtn">See It Again</button>
+    </div>
+
+    <footer>
+      Made with love • 2026
+    </footer>
+  </div>
+
+  <script>
+    // Background hearts
+    const bgHearts = document.getElementById('bgHearts');
+    let heartSpeedSeconds = 7;
+    const bgHeartElements = [];
+
+    function createBgHearts() {
+      bgHearts.innerHTML = '';
+      bgHeartElements.length = 0;
+
+      const heartCount = 35;
+      for (let i = 0; i < heartCount; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'bg-heart';
+        heart.textContent = ['❤', '💖', '💗', '💘'][Math.floor(Math.random() * 4)];
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.fontSize = (14 + Math.random() * 14) + 'px';
+
+        heart.style.animation = `floatUp ${heartSpeedSeconds}s linear infinite`;
+        heart.style.animationDelay = (Math.random() * 5) + 's';
+
+        bgHearts.appendChild(heart);
+        bgHeartElements.push(heart);
+      }
+    }
+
+    const styleSheet = document.createElement('style');
+    styleSheet.textContent = `
+      @keyframes floatUp {
+        0% {
+          transform: translateY(0) scale(0.8) rotate(0deg);
+          opacity: 0;
+        }
+        10% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-110vh) scale(1.1) rotate(20deg);
+          opacity: 0;
+        }
+      }
+    `;
+    document.head.appendChild(styleSheet);
+
+    createBgHearts();
+
+    // Heart speed slider
+    const heartSpeedSlider = document.getElementById('heartSpeed');
+    heartSpeedSlider.addEventListener('input', () => {
+      heartSpeedSeconds = Number(heartSpeedSlider.value);
+      bgHeartElements.forEach(h => {
+        h.style.animationDuration = heartSpeedSeconds + 's';
+      });
+    });
+
+    // Name dance
+    const nameTitle = document.getElementById('nameTitle');
+    const danceNameBtn = document.getElementById('danceNameBtn');
+    let isDancing = false;
+
+    danceNameBtn.addEventListener('click', () => {
+      isDancing = !isDancing;
+      if (isDancing) {
+        nameTitle.classList.add('dance');
+        danceNameBtn.textContent = 'Stop Dancing 🛑';
+      } else {
+        nameTitle.classList.remove('dance');
+        danceNameBtn.textContent = 'Make “Jiya” Dance 💃';
+      }
+    });
+
+    // Heart storm
+    const heartStormBtn = document.getElementById('heartStormBtn');
+    let heartStormActive = false;
+    let heartStormInterval = null;
+
+    function spawnClickHeart(x, y, text = '❤') {
+      const h = document.createElement('div');
+      h.className = 'click-heart';
+      h.textContent = text;
+      h.style.left = x + 'px';
+      h.style.top = y + 'px';
+      h.style.fontSize = (18 + Math.random() * 14) + 'px';
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 1100);
+    }
+
+    function startHeartStorm() {
+      if (heartStormActive) return;
+      heartStormActive = true;
+      heartStormBtn.textContent = 'Heart Storm: ON ❤️‍🔥';
+      heartStormInterval = setInterval(() => {
+        const x = Math.random() * window.innerWidth;
+        const y = window.innerHeight + 20;
+        spawnClickHeart(x, y, ['❤','💖','💗','💘'][Math.floor(Math.random()*4)]);
+      }, 120);
+    }
+
+    function stopHeartStorm() {
+      heartStormActive = false;
+      heartStormBtn.textContent = 'Heart Storm: OFF ❤️‍🔥';
+      clearInterval(heartStormInterval);
+      heartStormInterval = null;
+    }
+
+    heartStormBtn.addEventListener('click', () => {
+      if (heartStormActive) {
+        stopHeartStorm();
+      } else {
+        startHeartStorm();
+      }
+    });
+
+    // Click anywhere to spawn hearts
+    document.addEventListener('click', (e) => {
+      const tag = e.target.tagName.toLowerCase();
+      if (['button', 'input', 'a'].includes(tag)) return;
+
+      const count = 3 + Math.floor(Math.random() * 3);
+      for (let i = 0; i < count; i++) {
+        const offsetX = (Math.random() - 0.5) * 60;
+        const offsetY = (Math.random() - 0.5) * 60;
+        spawnClickHeart(e.clientX + offsetX, e.clientY + offsetY);
+      }
+    });
+
+    // Photo frame click extra hearts
+    const photoFrame = document.getElementById('photoFrame');
+    photoFrame.addEventListener('click', (e) => {
+      e.stopPropagation();
+      for (let i = 0; i < 12; i++) {
+        const offsetX = (Math.random() - 0.5) * 120;
+        const offsetY = (Math.random() - 0.5) * 120;
+        spawnClickHeart(e.clientX + offsetX, e.clientY + offsetY, ['💖','💗','💘'][Math.floor(Math.random()*3)]);
+      }
+    });
+
+    // Name click effect
+    nameTitle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      for (let i = 0; i < 10; i++) {
+        const offsetX = (Math.random() - 0.5) * 140;
+        const offsetY = (Math.random() - 0.5) * 60;
+        spawnClickHeart(e.clientX + offsetX, e.clientY + offsetY, '✨');
+      }
+    });
+
+    // Level 2 photo click
+    const level2Photo = document.getElementById('level2Photo');
+    level2Photo.addEventListener('click', (e) => {
+      e.stopPropagation();
+      for (let i = 0; i < 10; i++) {
+        const offsetX = (Math.random() - 0.5) * 120;
+        const offsetY = (Math.random() - 0.5) * 80;
+        spawnClickHeart(e.clientX + offsetX, e.clientY + offsetY, '🌸');
+      }
+    });
+
+    // Level 3 photo click
+    const level3Photo = document.getElementById('level3Photo');
+    level3Photo.addEventListener('click', (e) => {
+      e.stopPropagation();
+      for (let i = 0; i < 10; i++) {
+        const offsetX = (Math.random() - 0.5) * 120;
+        const offsetY = (Math.random() - 0.5) * 80;
+        spawnClickHeart(e.clientX + offsetX, e.clientY + offsetY, '🎉');
+      }
+    });
+
+    // Gift box in Level 2
+    const giftBox = document.getElementById('giftBox');
+    let giftOpened = false;
+
+    giftBox.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!giftOpened) {
+        giftBox.classList.add('box-open');
+        giftOpened = true;
+        // Extra hearts when opening
+        const rect = giftBox.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        for (let i = 0; i < 18; i++) {
+          const offsetX = (Math.random() - 0.5) * 140;
+          const offsetY = (Math.random() - 0.5) * 140;
+          spawnClickHeart(cx + offsetX, cy + offsetY, ['💖','💗','❤️'][Math.floor(Math.random()*3)]);
+        }
+      } else {
+        giftBox.classList.remove('box-open');
+        giftOpened = false;
+      }
+    });
+
+    // Heart gift in Level 3
+    const heartGift = document.getElementById('heartGift');
+    let heartGiftOpened = false;
+
+    heartGift.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!heartGiftOpened) {
+        heartGift.classList.add('open');
+        heartGiftOpened = true;
+        const rect = heartGift.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        for (let i = 0; i < 16; i++) {
+          const offsetX = (Math.random() - 0.5) * 140;
+          const offsetY = (Math.random() - 0.5) * 140;
+          spawnClickHeart(cx + offsetX, cy + offsetY, '✨');
+        }
+      } else {
+        heartGift.classList.remove('open');
+        heartGiftOpened = false;
+      }
+    });
+
+    // Level navigation
+    const level1 = document.getElementById('level1');
+    const level2 = document.getElementById('level2');
+    const level3 = document.getElementById('level3');
+
+    const startBtn = document.getElementById('startBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const celebrateBtn = document.getElementById('celebrateBtn');
+    const restartBtn = document.getElementById('restartBtn');
+    const wishInput = document.getElementById('wishInput');
+    const wishDisplay = document.getElementById('wishDisplay');
+
+    startBtn.addEventListener('click', () => {
+      level1.classList.remove('active');
+      level2.classList.add('active');
+      spawnMiniConfetti(40);
+    });
+
+    nextBtn.addEventListener('click', () => {
+      const wish = wishInput.value.trim() || "something beautiful";
+      wishDisplay.textContent = `Your wish for this year: “${wish}” ✨`;
+      level2.classList.remove('active');
+      level3.classList.add('active');
+      spawnConfetti(100);
+    });
+
+    celebrateBtn.addEventListener('click', () => {
+      spawnConfetti(120);
+    });
+
+    restartBtn.addEventListener('click', () => {
+      level3.classList.remove('active');
+      level1.classList.add('active');
+      wishInput.value = '';
+      wishDisplay.textContent = '';
+
+      // Reset gifts
+      if (giftOpened) {
+        giftBox.classList.remove('box-open');
+        giftOpened = false;
+      }
+      if (heartGiftOpened) {
+        heartGift.classList.remove('open');
+        heartGiftOpened = false;
+      }
+    });
+
+    // Confetti
+    const colors = ['#ff6b6b', '#ffd43b', '#69db7c', '#74c0fc', '#cc5de8', '#ff922b'];
+
+    function spawnConfetti(count) {
+      for (let i = 0; i < count; i++) {
+        const conf = document.createElement('div');
+        conf.className = 'confetti';
+        conf.style.left = (Math.random() * 100) + 'vw';
+        conf.style.top = '-10px';
+        conf.style.background = colors[Math.floor(Math.random() * colors.length)];
+        conf.style.transform = `rotate(${Math.random() * 360}deg)`;
+        conf.style.animationDuration = (1 + Math.random() * 1) + 's';
+        document.body.appendChild(conf);
+        setTimeout(() => conf.remove(), 1800);
+      }
+    }
+
+    function spawnMiniConfetti(count) {
+      for (let i = 0; i < count; i++) {
+        const conf = document.createElement('div');
+        conf.className = 'confetti';
+        conf.style.left = (40 + Math.random() * 20) + 'vw';
+        conf.style.top = '-10px';
+        conf.style.background = colors[Math.floor(Math.random() * colors.length)];
+        conf.style.transform = `rotate(${Math.random() * 360}deg)`;
+        conf.style.animationDuration = (1 + Math.random() * 0.6) + 's';
+        document.body.appendChild(conf);
+        setTimeout(() => conf.remove(), 1600);
+      }
+    }
+  </script>
+</body>
+</html>
